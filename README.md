@@ -12,15 +12,15 @@ In a Rex terminal:
 - `/branch` opens a new tab on a full fork of the conversation. `/branch <name>` names the new session.
 - If `rex` fails, the error appears in a toast.
 
-Outside Rex (`REX_SESSION` not set), the fork opens in the current OpenCode TUI instead.
+Outside Rex (`REX_BLOCK` not set), the fork opens in the current OpenCode TUI instead.
 
 The fork is created with OpenCode's session fork API, then the tab runs:
 
 ```
-rex run --interactive -s "$REX_SESSION" -c <session directory> --label fork -- opencode --session <fork id>
+rex run --interactive -s "$REX_BLOCK" -c <session directory> --label fork -- opencode --session <fork id>
 ```
 
-`--interactive` sources the interactive shell config, so settings from `~/.zshrc` (for example `HERDR_ENV`, which hides OpenCode's tab strip) behave the same in the new tab as in the current one.
+`-s` takes the pane's block id, which Rex resolves to the session it belongs to. `--interactive` sources the interactive shell config, so settings from `~/.zshrc` (for example `HERDR_ENV`, which hides OpenCode's tab strip) behave the same in the new tab as in the current one.
 
 ## Install
 
@@ -61,7 +61,7 @@ mkdir -p .opencode/plugins
 ln -s /path/to/opencode-rex-fork .opencode/plugins/rex-fork
 ```
 
-OpenCode loads the plugin from there, and the TUI loads its `./tui` export. `REX_SESSION` is read from the TUI process, so the plugin must run in the TUI attached to the Rex pane.
+OpenCode loads the plugin from there, and the TUI loads its `./tui` export. `REX_BLOCK` is read from the TUI process, so the plugin must run in the TUI attached to the Rex pane.
 
 ## Publish
 

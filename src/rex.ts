@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process'
 export type ForkCommand = 'fork' | 'branch'
 
 export interface RexTabInput {
-  readonly session: string
+  readonly pane: string
   readonly directory: string
   readonly label: ForkCommand
   readonly opencodeSession: string
@@ -23,6 +23,8 @@ export function commandArguments(command: ForkCommand, input: string | undefined
 
 /**
  * Builds the argv that opens the forked OpenCode session in a new Rex tab.
+ * `-s` takes the pane's block id, which Rex resolves to its session, because
+ * Rex no longer sets REX_SESSION for shell programs.
  * `--interactive` sources the shell's interactive config, so settings from
  * ~/.zshrc (for example HERDR_ENV) behave the same as in the current tab.
  */
@@ -31,7 +33,7 @@ export function rexTabArguments(input: RexTabInput): string[] {
     'run',
     '--interactive',
     '-s',
-    input.session,
+    input.pane,
     '-c',
     input.directory,
     '--label',

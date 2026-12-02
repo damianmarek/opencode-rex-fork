@@ -14,8 +14,8 @@ function toast(context: Context, message: string, variant: ToastVariant, session
   context.ui.toast.show({ title: TITLE, message, variant, sessionID })
 }
 
-function rexSession(): string | undefined {
-  return process.env.REX_SESSION?.trim() || undefined
+function rexPane(): string | undefined {
+  return process.env.REX_BLOCK?.trim() || undefined
 }
 
 function currentSessionID(context: Context): string | undefined {
@@ -45,12 +45,12 @@ async function nameSession(context: Context, sessionID: string, name: string) {
 }
 
 async function openInRex(context: Context, command: ForkCommand, forked: ForkedSession): Promise<OpenResult> {
-  const session = rexSession()
-  if (!session) return 'no-rex'
+  const pane = rexPane()
+  if (!pane) return 'no-rex'
 
   try {
     const result = await runRexTab({
-      session,
+      pane,
       directory: forked.location.directory,
       label: command,
       opencodeSession: forked.id,
